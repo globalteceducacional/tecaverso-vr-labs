@@ -76,17 +76,33 @@ MonoBehaviour:
         dos \xE1tomos."
       icon: {fileID: 21300000, guid: 2c42d3c5abdc0a140ac2c1a26c3b0f33, type: 3}
       scenePath: Assets/_Project/Laboratories/Chemistry/Reactions/Scenes/Reactions.unity
-    - title: "Solu\xE7\xF5es"
-      description: "Mockup: prepare misturas e compare concentra\xE7\xF5es."
-      objective: "Relacionar soluto, solvente e concentra\xE7\xE3o."
+    - title: "Solu\xE7\xF5es e pH"
+      description: "Prepare uma solu\xE7\xE3o, dilua uma amostra e use a sonda para
+        investigar o pH."
+      objective: "Relacionar quantidade de soluto, concentra\xE7\xE3o e pH em amostras
+        preparadas."
       icon: {fileID: 21300000, guid: 2c42d3c5abdc0a140ac2c1a26c3b0f33, type: 3}
-      scenePath: 
+      scenePath: Assets/_Project/Laboratories/Chemistry/SolutionsPH/Scenes/SolutionsPH.unity
     - title: "Tabela peri\xF3dica"
       description: Explore 118 elementos em uma tabela 3D e consulte suas propriedades.
       objective: "Relacionar organiza\xE7\xE3o peri\xF3dica, propriedades e ocorr\xEAncia
         dos elementos."
       icon: {fileID: 21300000, guid: 2c42d3c5abdc0a140ac2c1a26c3b0f33, type: 3}
       scenePath: Assets/_Project/Laboratories/Chemistry/PeriodicBonds/Scenes/PeriodicBonds.unity
+    - title: "Eletroqu\xEDmica"
+      description: "Monte uma pilha com semic\xE9lulas, conecte a ponte salina e
+        use o volt\xEDmetro."
+      objective: "Relacionar os metais, a polaridade, a tens\xE3o medida e o fechamento
+        do circuito."
+      icon: {fileID: 21300000, guid: 2c42d3c5abdc0a140ac2c1a26c3b0f33, type: 3}
+      scenePath: Assets/_Project/Laboratories/Chemistry/Electrochemistry/Scenes/Electrochemistry.unity
+    - title: "Separa\xE7\xE3o de misturas"
+      description: "Escolha uma mistura e experimente t\xE9cnicas de separa\xE7\xE3o
+        na bancada."
+      objective: "Escolher uma t\xE9cnica pelas propriedades da mistura e comparar
+        as fra\xE7\xF5es obtidas."
+      icon: {fileID: 21300000, guid: 2c42d3c5abdc0a140ac2c1a26c3b0f33, type: 3}
+      scenePath: Assets/_Project/Laboratories/Chemistry/MixtureSeparation/Scenes/MixtureSeparation.unity
   - title: Biologia
     description: Vida, organismos, sistemas e ecossistemas.
     accent: {r: 0.24313726, g: 0.827451, b: 0.6117647, a: 1}

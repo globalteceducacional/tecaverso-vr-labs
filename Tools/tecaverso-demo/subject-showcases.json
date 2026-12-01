@@ -1,0 +1,38 @@
+{
+  "chemistry": {
+    "pt": {"name":"Química", "intro":"Explore os seis laboratórios de química do Tecaverso Labs.", "closing":"Experimente, observe e compreenda a química em realidade virtual.", "labs":[
+      {"file":"01-Modelos-atomicos.mp4","trim":5,"title":"Modelos atômicos","description":"Monte átomos e compare representações da matéria.","speech":"Em modelos atômicos, monte átomos e investigue partículas, elementos e diferentes formas de representar a matéria."},
+      {"file":"02-Reacoes-quimicas.mp4","trim":43,"title":"Reações químicas","description":"Combine reagentes e observe as transformações.","speech":"Em reações químicas, combine reagentes nos suportes, observe produtos formados e compare sinais de transformação."},
+      {"file":"03-Solucoes-e-pH.mp4","trim":13,"title":"Soluções e pH","description":"Prepare, dilua e meça soluções.","speech":"Prepare soluções, ajuste concentrações e acompanhe a medida de pH durante a mistura e a diluição."},
+      {"file":"04-Tabela-periodica.mp4","trim":6,"title":"Tabela periódica","description":"Investigue propriedades e aplicações dos elementos.","speech":"Na tabela periódica, selecione elementos e descubra propriedades, ocorrências e aplicações no cotidiano."},
+      {"file":"05-Eletroquimica.mp4","trim":22,"title":"Eletroquímica","description":"Monte uma pilha e observe sua tensão.","speech":"Em eletroquímica, complete a pilha com a ponte salina e observe a tensão e o funcionamento do circuito."},
+      {"file":"06-Separacao-de-misturas.mp4","trim":9,"title":"Separação de misturas","description":"Filtre, destile e compare frações recuperadas.","speech":"Separe misturas por filtração e destilação. Compare o material inicial com as frações recuperadas."}
+    ]},
+    "en": {"name":"Chemistry", "intro":"Explore six chemistry labs from Tecaverso Labs.", "closing":"Experiment, observe, and understand chemistry in virtual reality.", "labs":[
+      {"title":"Atomic Models","description":"Build atoms and compare models of matter.","speech":"In Atomic Models, build atoms and investigate particles, elements, and different ways to represent matter."},
+      {"title":"Chemical Reactions","description":"Combine reagents and observe transformations.","speech":"In Chemical Reactions, combine reagents, observe products, and compare signs of chemical change."},
+      {"title":"Solutions and pH","description":"Prepare, dilute, and measure solutions.","speech":"Prepare solutions, adjust concentrations, and follow pH measurements during mixing and dilution."},
+      {"title":"Periodic Table","description":"Explore element properties and applications.","speech":"In the Periodic Table, select elements and discover their properties, natural occurrence, and everyday applications."},
+      {"title":"Electrochemistry","description":"Build a cell and observe its voltage.","speech":"In Electrochemistry, complete the cell with a salt bridge and observe voltage and circuit behavior."},
+      {"title":"Mixture Separation","description":"Filter, distill, and compare recovered fractions.","speech":"Separate mixtures by filtration and distillation. Compare the starting material with the recovered fractions."}
+    ]}
+  },
+  "biology": {
+    "pt": {"name":"Biologia", "intro":"Explore os seis laboratórios de biologia do Tecaverso Labs.", "closing":"Experimente, observe e compreenda a biologia em realidade virtual.", "labs":[
+      {"file":"01-Celulas-animal-e-vegetal.mp4","trim":8,"title":"Células animal e vegetal","description":"Examine organelas e compare estruturas celulares.","speech":"Examine células animal e vegetal, manipule organelas e compare as estruturas e funções de cada uma."},
+      {"file":"02-Corpo-humano-e-sistemas.mp4","trim":46,"title":"Corpo humano e sistemas","description":"Observe a interação entre sistemas do corpo.","speech":"No corpo humano, observe como os sistemas trabalham juntos, incluindo respiração, circulação e digestão."},
+      {"file":"03-Microrganismos-e-virus.mp4","trim":7,"title":"Microrganismos e vírus","description":"Compare bactérias, vírus e suas estruturas.","speech":"Compare bactérias e vírus de perto e identifique as estruturas que ajudam a compreender suas diferenças."},
+      {"file":"04-DNA-RNA-e-informacao.mp4","trim":13,"title":"DNA, RNA e informação genética","description":"Monte sequências e explore pares de bases.","speech":"Monte fitas complementares de DNA, explore o RNA e observe como a informação genética é organizada."},
+      {"file":"05-Ecossistemas-e-relacoes.mp4","trim":21,"title":"Ecossistemas e relações","description":"Monte cadeias alimentares e acompanhe os fluxos.","speech":"Construa uma cadeia alimentar, acompanhe os fluxos de energia e observe o efeito de retirar uma espécie."},
+      {"file":"06-Evolucao-e-selecao-natural.mp4","trim":37,"title":"Evolução e seleção natural","description":"Compare fenótipos entre gerações.","speech":"Acompanhe gerações de uma população e compare como o ambiente influencia a frequência dos fenótipos."}
+    ]},
+    "en": {"name":"Biology", "intro":"Explore six biology labs from Tecaverso Labs.", "closing":"Experiment, observe, and understand biology in virtual reality.", "labs":[
+      {"title":"Animal and Plant Cells","description":"Examine organelles and compare cell structures.","speech":"Examine animal and plant cells, manipulate organelles, and compare their structures and functions."},
+      {"title":"Human Body Systems","description":"Observe how body systems work together.","speech":"In the Human Body, see how systems work together, including respiration, circulation, and digestion."},
+      {"title":"Microorganisms and Viruses","description":"Compare bacteria, viruses, and their structures.","speech":"Compare bacteria and viruses up close and identify the structures that reveal their differences."},
+      {"title":"DNA, RNA, and Genetic Information","description":"Build sequences and explore base pairing.","speech":"Build complementary DNA strands, explore RNA, and see how genetic information is organized."},
+      {"title":"Ecosystems and Relationships","description":"Build food chains and follow energy flow.","speech":"Build a food chain, follow energy flow, and observe the effects of removing a species."},
+      {"title":"Evolution and Natural Selection","description":"Compare traits across generations.","speech":"Follow generations of a population and compare how the environment affects the frequency of traits."}
+    ]}
+  }
+}

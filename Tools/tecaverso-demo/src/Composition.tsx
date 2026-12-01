@@ -19,6 +19,7 @@ import { Thermology } from "./Thermology";
 import { Waves } from "./Waves";
 import { Closing } from "./Closing";
 import { MathShowcase } from "./MathShowcase";
+import { SubjectShowcase } from "./SubjectShowcase";
 export const Demo = () => {
   const english = useContext(EnglishContext);
   const { fps } = useVideoConfig();
@@ -150,6 +151,10 @@ export const MathDemoEnglish = () => (
 );
 export const MyComposition = () => (
   <>
+    <Composition id="Tecaverso-Chemistry-PT" component={() => <SubjectShowcase subject="chemistry" language="pt" />} durationInFrames={2700} fps={30} width={1920} height={1080} />
+    <Composition id="Tecaverso-Chemistry-EN" component={() => <SubjectShowcase subject="chemistry" language="en" />} durationInFrames={2700} fps={30} width={1920} height={1080} />
+    <Composition id="Tecaverso-Biology-PT" component={() => <SubjectShowcase subject="biology" language="pt" />} durationInFrames={2700} fps={30} width={1920} height={1080} />
+    <Composition id="Tecaverso-Biology-EN" component={() => <SubjectShowcase subject="biology" language="en" />} durationInFrames={2700} fps={30} width={1920} height={1080} />
     <Composition
       id="Tecaverso-Labs-English"
       component={EnglishDemo}

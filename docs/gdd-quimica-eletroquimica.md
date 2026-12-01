@@ -1,10 +1,12 @@
 # Short GDD — Eletroquímica: construindo uma pilha
 
-**Status:** proposta para discussão, não implementada. **Disciplina:** Química. **Modo inicial:** individual offline. **Público:** Ensino Médio. **Data:** 11/11/2026.
+**Status:** sala implementada para exploração individual offline. **Disciplina:** Química. **Público:** Ensino Médio. **Revisão:** 25/11/2026. [Cena Eletroquímica](../Assets/_Project/Laboratories/Chemistry/Electrochemistry/Scenes/Electrochemistry.unity)
 
 ## Objetivo e experiência
 
 Pergunta central: como uma reação espontânea gera diferença de potencial e corrente em um circuito fechado? O aluno monta duas semicélulas, conecta a ponte salina e o circuito externo, mede a tensão e compara três pares de metais. Identifica oxidação no ânodo, redução no cátodo, elétrons no fio e íons na ponte. A sala investiga a **origem química da fonte**; Associação de resistores investiga o circuito alimentado por uma fonte pronta.
+
+**Verbos do aluno:** montar e medir.
 
 ## Sala, objetos e catálogo
 
@@ -21,7 +23,7 @@ Pergunta central: como uma reação espontânea gera diferença de potencial e c
 | Voltímetro | 1 instrumento fixo, ligado em paralelo aos bornes, com seletor físico de polaridade das ponteiras | Inverter ponteiras nos bornes positivo/negativo | Polaridade assinada; visor não é um painel solto |
 | Carga didática | Elétrons no fio, íons na ponte e soluções | Toggle físico único Exibir fluxo | Movimento com sentido e legendas; não representa velocidades reais |
 
-**Combinações válidas com semicélulas correspondentes:** Zn/Cu: E° = 1,10 V; Zn/Fe: 0,32 V; Fe/Cu: 0,78 V. Valores de referência arredondados calculados de potenciais padrão de redução, a 25 °C e atividades idealizadas. Inverter a posição física das semicélulas inverte o sentido espacial do fluxo, mas não cria outra reação. Inverter as ponteiras do voltímetro inverte apenas o sinal lido. Eletrodos iguais em semicélulas de mesma composição: diferença de potencial ideal nula e lâmpada apagada. Pares sem cartuchos correspondentes, ponte ausente ou circuito aberto têm estado incompleto; não se inventa uma reação. Catálogo futuro exige GDD e revisão científica.
+**Combinações válidas com semicélulas correspondentes:** Zn/Cu: E° = 1,10 V; Zn/Fe: 0,32 V; Fe/Cu: 0,78 V. Valores de referência arredondados calculados de potenciais padrão de redução, a 25 °C e atividades idealizadas. Inverter a posição física das semicélulas inverte o sentido espacial do fluxo, mas não cria outra reação. Inverter as ponteiras do voltímetro inverte apenas o sinal lido. Eletrodos iguais em semicélulas de mesma composição: diferença de potencial ideal nula e lâmpada apagada. Cartuchos incompatíveis retornam à estante. Sem ponte ou sem ambos os cabos, o visor mostra um traço. Com ponte e cabos, o voltímetro ideal em paralelo lê V(vermelho) − V(preto) inclusive com o interruptor da carga aberto. O fluxo e a lâmpada só aparecem quando a carga fecha e a tensão é diferente de zero. Catálogo futuro exige GDD e revisão científica.
 
 ## Inventário de interfaces e HUD
 
@@ -59,6 +61,8 @@ Montagem incompleta, E1: tentar fechar sem ponte; aviso local indica a peça fal
 
 Circuito completo, C2/M1/V1: encaixar ponte/cabos e fechar; polos, fluxo e tensão de referência aparecem.
 
+![Medição com o interruptor aberto e lâmpada apagada](../GeneratedMedia/GDD/eletroquimica/open.png)
+
 ![Consulta opcional das semirreações](../GeneratedMedia/GDD/eletroquimica/detail.png)
 
 Consulta, Q1: selecionar V1, ler semirreações e fechar; montagem permanece.
@@ -90,3 +94,15 @@ Semirreações e potenciais ficam em dados locais. `E°cel = E°redução(cátod
 - Encaixar/remover peças, abrir/fechar C2, alternar C3, consultar Q1 e cancelar/confirmar X2 preservam o estado esperado.
 - A célula fica visível durante uso; painéis, rótulos e controles coincidem com inventário e imagens.
 - Modelo e interações testados no Editor; alcance, leitura, frame rate e conforto avaliados no headset separadamente. Não gerar build sem autorização.
+
+## Reprodução
+
+O [protótipo interativo](prototypes/eletroquimica/index.html) abre localmente. Os seletores representam a soltura de cada peça nos encaixes. O protótipo agrupa os dois cabos numa ação. Na Unity o aluno liga as quatro pontas individualmente e pode cruzar os cabos para trocar os bornes. K⁺ aparece em turquesa e NO₃⁻ em âmbar; a legenda informa o destino de cada espécie. Na preferência de movimento reduzido o traçado permanece estático.
+
+O comando `node docs/prototypes/eletroquimica/verify.cjs` regenera as seis imagens e verifica os pares de metais, a polaridade, o encaixe incompatível e o reinício. No Editor, `Tecaverso.Editor.ElectrochemistryValidation.Domain()` verifica os potenciais. Com a cena `Electrochemistry` ativa em Play, `ElectrochemistryValidation.Run()` percorre a montagem por eventos XR, a consulta, o fluxo e a confirmação. `ElectrochemistryValidation.Demonstrate()` prepara a pilha Zn/Cu em funcionamento para observação.
+
+## Cena implementada
+
+![Bancada da Unity com as 17 peças disponíveis e o voltímetro sem leitura](../GeneratedMedia/ChemistryReview/Electrochemistry.png)
+
+![Pilha de zinco e cobre em funcionamento na Unity com leitura de +1,10 V, cabos conectados e lâmpada acesa](../GeneratedMedia/ChemistryReview/Electrochemistry-pilha.png)

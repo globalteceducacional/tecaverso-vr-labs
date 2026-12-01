@@ -1,15 +1,28 @@
-# Conjunto de GDDs — Química
+# Química no Tecaverso
 
-**Status:** seis GDDs definidos; Tabela periódica e Reações químicas implementadas no Editor. Tabela: 118 cubos, propriedades, ocorrência/aplicações e 90 fotos reais locais, com créditos e explicações para 28 ausências. Reações: 12 reagentes em degraus, sonda XR (estimativa térmica em HCl/NaOH e HCl/KOH), 12 receitas, suportes A/B, frascos/colheres XR e consulta opcional; líquido Unity, transferência e perdas preservados. Motion compartilhado; headset pendente. **Data:** 10/11/2026. **Público:** Ensino Médio. **Modo inicial:** individual offline. Estrutura da matéria e Soluções continuam mockups no Hub; pH e Separação ainda são GDDs.
+O catálogo reúne seis salas individuais offline. No início desta revisão, o Hub já abria Modelos atômicos, Reações químicas e Tabela periódica. Eletroquímica tinha um GDD e um protótipo navegável. Soluções e pH passaram a compartilhar uma sala com duas bancadas independentes. Em uma, o aluno prepara e dilui soluções de sais. Na outra, mede uma neutralização em uma amostra própria, preservando o que preparou. Separação de misturas ocupa a sexta sala.
 
-| Sala | Ação central | Conceito e documento |
+| Sala | Dois verbos | O que o aluno observa |
 |---|---|---|
-| 1. Modelos atômicos e estrutura atômica | Percorrer alas históricas e de partículas; montar e girar um átomo com botões 3D +/− | [Modelos, partículas, elemento, isótopo e íon; GDD e mockups em revisão](gdd-quimica-estrutura-da-materia.md) |
-| 2. Tabela periódica | Selecionar cubos 3D e consultar os 118 elementos | [Propriedades, organização e ocorrência na natureza](gdd-quimica-tabela-e-ligacoes.md) |
-| 3. Reações químicas | Implementado: 12 reagentes em degraus e sonda térmica XR, escolha física A/B, dosagem e consulta opcional | [Produtos, conservação e reagente limitante; GDD e mockups aprovados](gdd-quimica-reacoes.md) |
-| 4. Soluções | Preparar e transferir líquidos | [Concentração, diluição e saturação](gdd-quimica-solucoes.md) |
-| 5. Ácidos, bases e pH | Dosar e medir | [Neutralização gradual e indicadores](gdd-quimica-acidos-bases-ph.md) |
-| 6. Separação de misturas | Montar processos | [Filtração, destilação e cromatografia](gdd-quimica-separacao-de-misturas.md) |
+| [Modelos atômicos](gdd-quimica-estrutura-da-materia.md) | Montar e identificar | Ajusta prótons, nêutrons e elétrons e lê elemento, isótopo e carga. |
+| [Reações químicas](gdd-quimica-reacoes.md) | Combinar e observar | Coloca dois reagentes nos suportes e procura evidências de transformação. |
+| [Soluções e pH](gdd-quimica-solucoes.md) | Preparar e medir | Prepara e dilui uma solução. Na estação de [pH](gdd-quimica-acidos-bases-ph.md), dosa, mede e compara com o indicador. |
+| [Tabela periódica](gdd-quimica-tabela-e-ligacoes.md) | Selecionar e consultar | Explora cubos de 118 elementos, suas propriedades, ocorrência e usos. |
+| [Eletroquímica · pilhas](gdd-quimica-eletroquimica.md) | Montar e medir | Monta uma pilha, mede a tensão e observa o que muda ao abrir o circuito, trocar metais ou inverter as pontas do voltímetro. |
+| [Separação de misturas](gdd-quimica-separacao-de-misturas.md) | Separar e comparar | Escolhe o aparato de acordo com a mistura e compara o material inicial com as frações obtidas. |
+
+Na sala de Eletroquímica o aluno monta uma célula galvânica. Essa é a unidade que pode ser associada a outras em uma bateria. O foco da atividade é descobrir de onde vem a tensão medida entre os terminais, inclusive antes de acender a lâmpada.
+
+## Plano de execução e implementação
+
+| Etapa | Entrega | Como conferir |
+|---|---|---|
+| 1. Inventariar | Conferir cenas habilitadas, catálogo e modelos. Preservar as três salas já existentes. | O ponto de partida tem três cenas de Química acessíveis e três vagas. |
+| 2. Projetar a atividade | Rever os GDDs das três vagas, os gestos físicos e os casos que o modelo aceita ou recusa. | Cada leitura tem unidade ou escala e cada impedimento indica como continuar. |
+| 3. Prototipar | Implementar o fluxo em HTML local, incorporar imagens de entrada, manipulação, leitura, erro e confirmação nos GDDs. | Percorrer os estados pelo navegador antes da autoria da interface Unity. |
+| 4. Implementar | Salvar uma cena por sala com o rig XR e a identidade do projeto. Ligar instrumentos, restrições e efeitos ao mesmo modelo. | Um gesto muda o estado uma vez. Medição, fluxo e efeito respondem à mesma montagem. |
+| 5. Revisar no Editor | Exercitar um percurso válido e um inválido, remover peças, cancelar e reiniciar. Examinar capturas a partir da altura do aluno e em detalhe. | Corrigir o problema encontrado e repetir o gesto ou o enquadramento. |
+| 6. Integrar e contar | Habilitar as três cenas novas e abrir cada uma pelo Hub. | Seis salas por disciplina, 24 cenas de laboratório no catálogo. Registrar à parte o que ainda precisa de headset. |
 
 ## Contratos compartilhados propostos
 
@@ -27,15 +40,27 @@ Catálogos de elementos, substâncias e misturas são finitos e declarados. Uma 
 
 Critérios transversais de aceite: a quantidade exibida coincide com a quantidade calculada; transições de pausa/reinício são determinísticas; interações funcionam por pega ou raio XR conforme o objeto; conteúdo científico permanece legível sem depender apenas de cor; o resultado visual corresponde ao caso selecionado; o frame rate e a leitura são avaliados no headset. Documentação é planejamento, não evidência de execução. Nenhum build sem autorização explícita.
 
-## Próximas etapas de prototipagem
+## Protótipos offline
 
-1. **Tabela periódica**: migrar a cena existente para 118 cubos selecionáveis, destaque, fichas completas e aparência/ocorrência com fontes. Remover montagem de ligações; importar dados e imagens revisados para uso offline e validar a interação XR.
-2. **Modelos atômicos e estrutura atômica** propõe seis estações históricas, três vitrines de partículas e uma oficina com controles 3D +/− e modelo girável; GDD e mockups estão em revisão, sem cena implementada.
-3. **Reações químicas** valida o kit de frascos, transferência, líquido e efeitos específicos.
-4. **Soluções** e **pH** reutilizam a transferência, com modelos matemáticos próprios.
-5. **Separação de misturas** completa o catálogo com processos encadeados.
+- [Eletroquímica · pilhas](prototypes/eletroquimica/index.html)
+- [Soluções e pH](prototypes/solucoes-ph/index.html)
+- [Separação de misturas](prototypes/separacao-de-misturas/index.html)
 
-Essa é uma ordem de implementação sugerida, não uma sequência obrigatória para o aluno.
+## Verificação no Unity
+
+Em 25/11/2026, o percurso de Play abriu as seis salas por seus cartões em **Explorar sozinho → Química**, exercitou uma atividade em cada sala e voltou ao Hub por seu controle de saída. O catálogo e as cenas habilitadas apontam para seis caminhos distintos por disciplina.
+
+| Bancada | Comportamento verificado |
+|---|---|
+| Modelos atômicos e Tabela periódica | Montar hidrogênio, alternar para a nuvem e consultar o urânio entre os 118 elementos. |
+| Reações químicas | Selecionar HCl e NaOH nos suportes A/B e consultar a ficha do par. |
+| Soluções e pH | Dosar água e KCl, recusar uma ferramenta sobre a estação errada, cancelar o esvaziamento e bloquear doses durante a pausa. Com a sonda imersa, quatro doses de 5 mL na bureta produziram a leitura de pH 7,00, o indicador verde e cinco pontos na curva. O modelo verificou também saturação, diluição e excesso de titulante. |
+| Eletroquímica | Encaixar e remover peças por eventos XR, recusar o cartucho incompatível, abrir a carga, inverter a leitura, consultar as semirreações e cancelar o reinício. O modelo percorreu 72 configurações dos metais, cabos, polaridade e carga. |
+| Separação de misturas | Recusar o acionamento vazio, prever o resultado, filtrar areia, destilar o filtrado, pausar, cancelar uma troca e comparar o percurso dos pigmentos no papel. |
+
+Para repetir, abra a cena Hub em Play e use **Tecaverso → Química → Verificar seis percursos pelo Hub em Play**. O resultado fica em `Library/QA/chemistry-hub.txt`. As vistas de revisão das bancadas ficam em `GeneratedMedia/ChemistryReview/`. A avaliação de alcance com as duas mãos, leitura estereoscópica e desempenho no dispositivo exige uma sessão em headset.
+
+As revisões visuais alinharam as placas com os instrumentos, desobstruíram a ficha de Separação, reposicionaram o voltímetro acima da ponte salina e tornaram a escala do gráfico de pH legível com a sonda imersa. Após retirar um identificador de tutorial obsoleto do Hub, o percurso final passou pelas seis salas com monitoramento de erros e exceções.
 
 
 

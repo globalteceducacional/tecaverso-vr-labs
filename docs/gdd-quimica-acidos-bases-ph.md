@@ -1,6 +1,11 @@
 # Short GDD — Ácidos, bases e pH
 
-**Status:** proposta para aprovação; não implementado. **Disciplina:** Química. **Modo:** exploração individual offline. **Sessão sugerida:** 10–15 minutos.
+**Bancada de medição da sala Soluções e pH.** O [GDD da sala](gdd-quimica-solucoes.md) contém seu inventário completo de interfaces, rótulos e objetos XR, além dos cinco estados do [protótipo interativo](prototypes/solucoes-ph/index.html). Teste as duas bancadas em qualquer ordem. A bancada de sais conserva a preparação enquanto o aluno mede a neutralização.
+
+![Posição da amostra, dosagem, consulta do indicador e histórico de pH](../GeneratedMedia/GDD/solucoes-ph/leitura.png)
+![Confirmação de reinício da amostra](../GeneratedMedia/GDD/solucoes-ph/confirmacao.png)
+
+O experimento inicia com 20 mL de HCl a 0,010 mol/L. A pipeta fornece 1 mL de NaOH por acionamento e a bureta fornece até 5 mL, ambos a 0,010 mol/L. Trocar a amostra permite realizar a titulação inversa. A capacidade do recipiente é de 60 mL. A 25 °C considera-se dissociação completa, volumes aditivos e produto iônico da água de 10⁻¹⁴. A equivalência ocorre aos 20 mL dosados, com pH 7. A meta didática é pH entre 6 e 8. O gráfico registra leituras apenas quando a sonda toca o líquido, incluindo quando é mergulhada após uma dose. A pausa impede novas doses. A mistura assume a cor do indicador selecionado. Azul de bromotimol muda entre 6,0 e 7,6; alaranjado de metila entre 3,1 e 4,4. [Royal Society of Chemistry, cores e faixas dos indicadores](https://edu.rsc.org/download?ac=14875)
 
 ## Objetivo e pergunta
 
@@ -8,18 +13,18 @@ Como a adição gradual de uma solução ácida ou básica altera o pH? O aluno 
 
 ## Sala e objetos
 
-- Um recipiente transparente central com escala de volume, frascos graduados identificados, conta-gotas ou bureta XR, agitador, amostras de indicador e medidor de pH agarrável com suporte próprio.
-- Um gráfico vertical próximo ao recipiente registra pH medido versus volume adicionado. O instrumento mostra leitura numérica; uma faixa próxima informa a cor esperada do indicador selecionado. A representação molecular opcional mostra espécies relevantes do modelo, sem simular colisões individuais.
+- Um recipiente transparente graduado, pipeta e bureta de doses calibradas e sonda de pH agarrável com suporte de imersão. O leitor troca o indicador. O modelo considera mistura homogênea após cada adição.
+- Um gráfico vertical próximo ao recipiente registra pH medido versus volume adicionado. O leitor fixo mostra a medição da sonda e a faixa de transição do indicador escolhido. A consulta **Íons** identifica se há excesso de H₃O⁺ ou OH⁻.
 - O líquido usa nível e oscilação por Shader Graph; gotas e fluxo são efeitos visuais. A cor do indicador é derivada do pH calculado e de sua faixa cadastrada, não da quantidade de partículas renderizadas.
 
 ## Fluxo e interações
 
 1. O aluno escolhe uma experiência cadastrada, mede o pH inicial colocando a ponta do medidor no líquido e seleciona um indicador identificado.
 2. Dosando por conta-gotas, compara pequenas adições. A bureta oferece volume maior com leitura graduada; ambos transferem volume real do modelo ao recipiente.
-3. Após cada adição, o gráfico acrescenta um ponto e o medidor atualiza sua leitura. O aluno pode usar **Pausar leitura** para examinar valor, cor e composição sem perder a mistura.
-4. Um alvo opcional apresenta uma **faixa de pH**, não um único valor exato. O aluno tenta alcançá-la e explica por que excesso de reagente ultrapassa a faixa. **Reiniciar amostra** permite repetir com passos menores.
+3. Com a sonda imersa, cada adição gera um ponto de medição. O aluno pode usar **Pausar** para examinar valor, cor e composição e **Continuar** para voltar a dosar.
+4. A instrução inicial propõe atingir a faixa de pH de 6 a 8. O aluno explica por que o excesso de titulante ultrapassa essa faixa. **Reiniciar amostra** permite repetir com passos menores.
 
-Controles: escolha exclusiva da experiência e do indicador, toggle **Exibir partículas**, **Pausar / Continuar**, **Reiniciar amostra** e **Voltar ao Hub**. O volume é dosado com o instrumento, não por slider duplicado. Um gráfico de resultados não recebe interação de arraste que altere a química.
+**Inverter ácido/base** troca a experiência. **Trocar indicador** alterna entre os dois indicadores e **Íons** abre a consulta de composição. A pipeta e a bureta controlam o volume. **Voltar ao Hub** fica entre as bancadas.
 
 ## Modelo e limites científicos
 

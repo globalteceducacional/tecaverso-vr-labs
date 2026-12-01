@@ -27,12 +27,25 @@ public static class PhysicsDemoRecorder
     static string lab;
     static int firstFrame, lastFrame, stage;
     static float duration;
+    static bool previousReducedMotion;
     static readonly System.Collections.Generic.List<(Camera camera,bool enabled,string tag)> previousCameras=new();
     public static string Status { get; private set; }="Idle";
     static T Find<T>() where T:UnityEngine.Object => UnityEngine.Object.FindFirstObjectByType<T>();
     public static void Begin(string name, string output)
     {
         if(!EditorApplication.isPlaying) throw new InvalidOperationException("Enter Play Mode first.");
+        if (recorder != null && recorder.IsRecording()) throw new InvalidOperationException("A recording is already in progress.");
+        previousReducedMotion = Tecaverso.Interaction.MotionPreferences.Reduced;
+        try { StartMovie(name, output); }
+        catch (Exception error)
+        {
+            Finish();
+            Status = "Failed: " + error;
+            throw;
+        }
+    }
+    static void StartMovie(string name, string output)
+    {
         lab=name; stage=0; duration=name=="Reactions"?ReactionsDemo.Duration:name=="PeriodicExplorer"?PeriodicExplorerDemo.Duration:name=="PeriodicBonds"?64:name=="Waves"?36:name.StartsWith("Math")?34:30;
         foreach(var c in UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None)){previousCameras.Add((c,c.enabled,c.tag));c.enabled=false;if(c.CompareTag("MainCamera"))c.tag="Untagged";}
         camera=new GameObject("Temporary recording camera").AddComponent<Camera>();camera.tag="MainCamera";
@@ -42,6 +55,15 @@ public static class PhysicsDemoRecorder
         string title=name;
         switch(name)
         {
+            case "Electrochemistry": case "SolutionsPH": case "MixtureSeparation":
+                title = name == "Electrochemistry" ? "PILHAS E BATERIAS" : name == "SolutionsPH" ? "SOLUÇÕES E pH" : "SEPARAÇÃO DE MISTURAS";
+                ChemistryRoomMovies.Reset(name); duration = ChemistryRoomMovies.Duration(name); break;
+            case "Cells": case "Microbes": case "Dna":
+                title = name == "Cells" ? "CÉLULAS ANIMAL E VEGETAL" : name == "Microbes" ? "MICRORGANISMOS E VÍRUS" : "DNA E RNA";
+                BiologySpecimenMovies.Reset(name); duration = BiologySpecimenMovies.Duration(name); break;
+            case "Ecosystems": case "Evolution":
+                title = name == "Ecosystems" ? "ECOSSISTEMAS E RELAÇÕES" : "EVOLUÇÃO E SELEÇÃO NATURAL";
+                BiologyPopulationMovies.Reset(name); duration = BiologyPopulationMovies.Duration(name); break;
             case "Anatomy": title="CORPO HUMANO E SISTEMAS";AnatomyDemo.Reset();duration=AnatomyDemo.Duration;break;
             case "AtomicModels": title="MODELOS ATÔMICOS";AtomicModelsDemo.Reset();duration=AtomicModelsDemo.Duration;break;
             case "Reactions": title="REAÇÕES QUÍMICAS";ReactionsDemo.Reset();duration=ReactionsDemo.Duration;View(new Vector3(-.6f,2.5f,-3.1f),new Vector3(0,1.4f,.5f));break;
@@ -81,7 +103,29 @@ public static class PhysicsDemoRecorder
         firstFrame=Time.frameCount;lastFrame=-1;Status="Recording "+name;
         EditorApplication.update-=Tick;EditorApplication.update+=Tick;
     }
-    static void Finish(){if(recorder!=null&&recorder.IsRecording())recorder.StopRecording();EditorApplication.update-=Tick;if(lab=="Anatomy")AnatomyDemo.Cleanup();if(lab=="AtomicModels")AtomicModelsDemo.Cleanup();if(lab=="Reactions")ReactionsDemo.Cleanup();Time.timeScale=1;if(camera)UnityEngine.Object.Destroy(camera.gameObject);if(caption)UnityEngine.Object.Destroy(caption.canvas.gameObject);foreach(var entry in previousCameras)if(entry.camera){entry.camera.tag=entry.tag;entry.camera.enabled=entry.enabled;}previousCameras.Clear();}
+    static void Finish()
+    {
+        EditorApplication.update -= Tick;
+        if (recorder != null && recorder.IsRecording()) recorder.StopRecording();
+        recorder = null;
+        switch (lab)
+        {
+            case "Anatomy": AnatomyDemo.Cleanup(); break;
+            case "AtomicModels": AtomicModelsDemo.Cleanup(); break;
+            case "Reactions": ReactionsDemo.Cleanup(); break;
+            case "Electrochemistry": case "SolutionsPH": case "MixtureSeparation": ChemistryRoomMovies.Cleanup(); break;
+            case "Cells": case "Microbes": case "Dna": BiologySpecimenMovies.Cleanup(); break;
+            case "Ecosystems": case "Evolution": BiologyPopulationMovies.Cleanup(); break;
+        }
+        if (Tecaverso.Interaction.MotionPreferences.Reduced != previousReducedMotion)
+            Tecaverso.Interaction.MotionPreferences.SetReduced(previousReducedMotion);
+        Time.timeScale = 1;
+        if (camera) UnityEngine.Object.Destroy(camera.gameObject);
+        if (caption) UnityEngine.Object.Destroy(caption.canvas.gameObject);
+        foreach (var entry in previousCameras)
+            if (entry.camera) { entry.camera.tag = entry.tag; entry.camera.enabled = entry.enabled; }
+        previousCameras.Clear();
+    }
     static void View(Vector3 position,Vector3 target){camera.transform.SetPositionAndRotation(position,Quaternion.LookRotation(target-position));}
     static void Say(string text){caption.text=text;}
     static bool At(float t,float threshold,int next){if(t<threshold||stage>=next)return false;stage=next;return true;}
@@ -95,6 +139,12 @@ public static class PhysicsDemoRecorder
             Status=$"Recording {lab}: {t:0.0}/{duration} s";
             switch(lab)
             {
+                case "Electrochemistry": case "SolutionsPH": case "MixtureSeparation":
+                    ChemistryRoomMovies.Tick(lab, t, View, Say); break;
+                case "Cells": case "Microbes": case "Dna":
+                    BiologySpecimenMovies.Tick(lab, t, View, Say); break;
+                case "Ecosystems": case "Evolution":
+                    BiologyPopulationMovies.Tick(lab, t, View, Say); break;
                 case "Anatomy": AnatomyDemo.Tick(t,View,Say);break;
                 case "AtomicModels": AtomicModelsDemo.Tick(t,View,Say);break;
                 case "Reactions": ReactionsDemo.Tick(t,View,Say);break;

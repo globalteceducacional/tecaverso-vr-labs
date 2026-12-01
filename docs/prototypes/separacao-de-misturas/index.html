@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Separação de misturas · Tecaverso</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #edf0fa;
+      color: #1b2544;
+      margin: 0;
+      font:
+        16px "Segoe UI",
+        sans-serif;
+    }
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 32px 28px;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    small {
+      color: #435982;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 48px);
+      letter-spacing: -0.045em;
+      margin: 5px 0 15px;
+    }
+    h2 {
+      font-size: 15px;
+      margin: 0 0 8px;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      color: #203665;
+      border: 1px solid #95a6c6;
+      border-radius: 5px;
+      background: white;
+      padding: 8px 13px;
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 3px solid #dc9726;
+    }
+    button:hover {
+      background: #dfebff;
+    }
+    button[aria-pressed="true"],
+    button.primary {
+      background: #264e9d;
+      color: white;
+    }
+    figure {
+      position: relative;
+      margin: 12px 0;
+      background: #14233b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      max-height: 330px;
+    }
+    svg text {
+      fill: #e2eaff;
+      font:
+        15px "Segoe UI",
+        sans-serif;
+    }
+    section {
+      border-bottom: 1px solid #b8c1d3;
+      padding: 11px 0;
+    }
+    .controls {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    #result {
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      margin-top: 14px;
+    }
+    p {
+      margin: 5px 0;
+    }
+    .dialog {
+      border: 1px solid #7a8fab;
+      border-radius: 10px;
+      max-width: 420px;
+      color: #1b2544;
+    }
+    .dialog::backdrop {
+      background: #15283fa0;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 550px) {
+      main {
+        padding: 14px;
+      }
+      button {
+        font-size: 14px;
+      }
+      svg {
+        min-height: 170px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>Tecaverso • Química</small>
+        <h1>Separação de misturas</h1>
+      </div>
+      <span>Protótipo da bancada XR</span>
+    </header>
+    <figure>
+      <svg
+        viewBox="0 0 850 274"
+        role="img"
+        aria-label="Vista frontal da bancada. Entrada à esquerda, módulo no centro e coletor à direita."
+      >
+        <defs>
+          <pattern
+            id="grid"
+            width="30"
+            height="30"
+            patternUnits="userSpaceOnUse"
+          >
+            <path d="M30 0H0V30" fill="none" stroke="#33435c" />
+          </pattern>
+          <linearGradient id="glass">
+            <stop stop-color="#a9e7fb" stop-opacity=".26" />
+            <stop offset=".6" stop-color="#a9e7fb" stop-opacity=".04" />
+            <stop offset="1" stop-color="#a9e7fb" stop-opacity=".31" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#grid)" d="M0 0h850v274H0z" />
+        <path d="M32 211h788l30 20H0z" fill="#536984" />
+        <path d="M0 231h850v7H0z" fill="#789bc4" />
+        <g fill="url(#glass)" stroke="#a8d8e9" stroke-width="3">
+          <path d="M120 124v78q0 6 7 6h101q7 0 7-6v-78" />
+          <path d="M610 124v78q0 6 7 6h101q7 0 7-6v-78" />
+        </g>
+        <path id="feed" fill="#9ecbc4" />
+        <path id="collect" fill="#8accdd" />
+        <g id="gear" stroke-linecap="round" stroke-linejoin="round"></g>
+        <g id="lens" transform="translate(597 15)" aria-label="Corte esquemático de partículas"></g>
+        <g text-anchor="middle">
+          <text x="178" y="257">Entrada</text>
+          <text x="425" y="257" id="toolname">Encaixe livre</text>
+          <text x="666" y="257">Coletor</text>
+        </g>
+      </svg>
+    </figure>
+    <section>
+      <h2>Amostras</h2>
+      <div class="controls" id="samples"></div>
+    </section>
+    <section>
+      <h2>Encaixar instrumento</h2>
+      <div class="controls" id="tools"></div>
+    </section>
+    <section>
+      <h2 id="ask"></h2>
+      <div class="controls" id="options"></div>
+      <div class="controls" id="ink" hidden>
+        <button id="spot">Aplicar gota</button
+        ><button id="solvent">Trocar solvente</button>
+      </div>
+    </section>
+    <section aria-live="polite">
+      <div class="row">
+        <div>
+          <strong id="message"></strong>
+          <p id="result"></p>
+          <p id="detail" hidden></p>
+        </div>
+        <button class="primary" id="lever">Abrir alavanca</button>
+      </div>
+    </section>
+    <footer>
+      <button id="particles">Exibir partículas</button>
+      <div>
+        <button id="restart">Reiniciar mistura</button>
+        <button id="hub">Voltar ao Hub</button>
+      </div>
+    </footer>
+    <dialog class="dialog" id="modal">
+      <h2 id="question"></h2>
+      <p>As quantidades e a montagem serão restauradas.</p>
+      <div class="controls">
+        <button id="cancel">Cancelar</button
+        ><button id="confirm">Confirmar</button>
+      </div>
+    </dialog>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      samples = ["Água + areia", "Água + sal", "Água + sal + areia", "Tinta"],
+      tools = ["Filtro", "Decantador", "Condensador", "Papel"];
+    let s = 0,
+      t = -1,
+      p = 0,
+      stage = 0,
+      guess = -1,
+      run = false,
+      drop = false,
+      b = false,
+      inspect = false,
+      end = false,
+      note = "",
+      pending;
+    const names = ["Filtração", "Decantação", "Destilação", "Cromatografia"],
+      msg = [
+        "Areia retida no papel.",
+        "Areia sedimentada com água residual.",
+        "Água condensada. Sal permanece no balão.",
+        "Duas bandas a distâncias diferentes.",
+      ];
+    function choices() {
+      if (t === 3) return ["Bandas juntas", "Bandas separadas"];
+      if (t === 2) return ["Sal no balão", "Sal no coletor"];
+      if (s === 1) return ["Sal no papel", "Sal no filtrado"];
+      return t === 1
+        ? ["Areia no fundo", "Areia no coletor"]
+        : ["Areia no papel", "Areia no filtrado"];
+    }
+    function group(id, arr, fn, current) {
+      const box = $(id);
+      box.replaceChildren();
+      arr.forEach((label, i) => {
+        let el = document.createElement("button");
+        el.textContent = label;
+        el.setAttribute("aria-pressed", current === i);
+        el.onclick = () => fn(i);
+        box.append(el);
+      });
+    }
+    function reset(n) {
+      s = n;
+      t = -1;
+      p = stage = 0;
+      guess = -1;
+      run = drop = b = inspect = end = false;
+      note = "";
+      render();
+    }
+    function confirmAction(title, fn) {
+      pending = fn;
+      $("question").textContent = title;
+      $("modal").showModal();
+    }
+    function selectTool(i) {
+      if (i === t) return;
+      if (run || (p > 0 && !end)) {
+        note = "Conclua a transferência antes de remover o instrumento.";
+        render();
+        return;
+      }
+      if (end && stage === 1) {
+        p = 0;
+        end = false;
+        stage = 2;
+      } else if (end) {
+        note = "Reinicie para comparar outra montagem.";
+        render();
+        return;
+      }
+      t = i;
+      guess = -1;
+      note = "";
+      render();
+    }
+    function compatible() {
+      return s === 3
+        ? t === 3
+        : stage === 2
+          ? t === 2
+          : s === 0
+            ? t === 0 || t === 1
+            : s === 1
+              ? t === 0 || t === 2
+              : t === 0;
+    }
+    function toggle() {
+      if (run) {
+        run = false;
+        note = "Pausado. Quantidades preservadas.";
+      } else if (end) note = "Etapa concluída.";
+      else if (t < 0) note = "Encaixe um instrumento no suporte central.";
+      else if (!compatible())
+        note = "Este instrumento não executa esta etapa da mistura.";
+      else if (t === 3 && !drop) note = "Aplique uma gota acima do solvente.";
+      else if (guess < 0) note = "Registre uma previsão na bancada.";
+      else {
+        run = true;
+        note = "";
+      }
+      render();
+    }
+    function advance(delta) {
+      if (!run || $("modal").open) return;
+      p = Math.min(1, p + delta);
+      if (p === 1) {
+        run = false;
+        end = true;
+        if (t === 0 && (s === 2 || s === 1)) stage = 1;
+        note =
+          (s === 1 && t === 0
+            ? "O sal dissolvido atravessou o filtro."
+            : msg[t]) + (stage === 1 ? " Encaixe o condensador." : "");
+      }
+      render();
+    }
+    function amounts() {
+      const f = (x) => x.toFixed(1).replace(".", ",");
+      if (s === 3)
+        return (
+          "Frente " +
+          f(8 * p) +
+          " cm · azul " +
+          f((b ? 4.4 : 2) * p) +
+          " cm · amarelo " +
+          f((b ? 2.8 : 6) * p) +
+          " cm"
+        );
+      const water =
+        (t === 2 ? 75 : t === 1 ? 80 : 100) *
+        (t === 1 ? Math.max(0, (p - 0.25) / 0.75) : p);
+      const salt = t === 0 ? 5 * p : 0;
+      const retained =
+        stage === 2
+          ? 10
+          : t === 0
+            ? 10 * p
+            : t === 1
+              ? 10 * Math.min(1, p / 0.25)
+              : 0;
+      return (
+        "Água na entrada " +
+        f(100 - water) +
+        " g · água coletada " +
+        f(water) +
+        " g" +
+        (s === 1 || s === 2
+          ? " · sal na entrada " +
+            f(5 - salt) +
+            " g · sal no coletor " +
+            f(salt) +
+            " g"
+          : "") +
+        (s === 0 || s === 2 ? " · areia retida " + f(retained) + " g" : "")
+      );
+    }
+    const gears = [
+      '<path d="M357 64h136l-54 60v45h-27v-45z" fill="url(#glass)" stroke="#c5f0ff" stroke-width="4"/><path d="M368 68l57 53 57-53" fill="#d8d5be" stroke="#fff4d8" stroke-width="3"/>',
+      '<path d="M380 62h90v120q-45 16-90 0z" fill="url(#glass)" stroke="#c4e9ff" stroke-width="4"/><path d="M384 174q44-17 82 0v8h-82" fill="#d0a66c"/>',
+      '<path d="M338 70l52 18 99 57 45 14" fill="none" stroke="#aadff0" stroke-width="9"/><path d="M383 71l119 67-13 23-119-67z" fill="url(#glass)" stroke="#c4e9ff" stroke-width="4"/><path d="M404 80l7-16m60 79-7 16" stroke="#9dd8ea" stroke-width="5"/>',
+      '<rect x="399" y="32" width="52" height="155" rx="2" fill="#f4ead1"/>',
+    ];
+    function render() {
+      group(
+        "samples",
+        samples,
+        (i) => {
+          if (i !== s && (p || guess >= 0 || drop))
+            confirmAction("Trocar de mistura?", () => reset(i));
+          else if (i !== s) reset(i);
+        },
+        s,
+      );
+      group("tools", tools, selectTool, t);
+      $("ask").parentElement.hidden = t < 0;
+      $("ask").textContent =
+        "Previsão • " +
+        (t === 3
+          ? "Como migram os pigmentos?"
+          : t === 2 || s === 1
+            ? "Onde termina o sal?"
+            : "Onde termina a areia?");
+      group(
+        "options",
+        choices(),
+        (i) => {
+          if (!p && !run && !end) {
+            guess = i;
+            note = "";
+            render();
+          }
+        },
+        guess,
+      );
+      $("ink").hidden = s !== 3 || t !== 3;
+      $("lens").replaceChildren();
+      if (inspect && t >= 0) {
+        let symbols = '<rect width="160" height="80" rx="9" fill="#263a54" stroke="#92b2d2"/><text x="12" y="21">Partículas</text>';
+        if (t === 0 || t === 2) symbols += '<path d="M80 28v45" stroke="#f2eeda" stroke-width="2"/>';
+        for (let i = 0; i < 12; i++) {
+          const large = t === 0 || t === 2 ? i % 6 < 3 : i < 6;
+          const color = t === 3 ? (large ? "#f3b449" : "#85abff") : large ? (t === 2 ? "#b7a5ed" : "#d4ab79") : "#79c5df";
+          const y = (i < 6 ? 42 : 62) + (t === 1 && large ? 25 : 0);
+          symbols += '<circle cx="' + (18 + i % 6 * 24) + '" cy="' + y + '" r="' + (large ? 5 : 3) + '" fill="' + color + '"/>';
+        }
+        $("lens").innerHTML = symbols;
+      }
+      $("spot").textContent = drop ? "Gota aplicada" : "Aplicar gota";
+      $("solvent").textContent = "Solvente " + (b ? "B" : "A") + " · trocar";
+      $("gear").innerHTML =
+        t < 0
+          ? '<ellipse cx="425" cy="200" rx="62" ry="9" stroke="#86a8d9" stroke-width="4" fill="#314768"/>'
+          : gears[t];
+      if (t === 3 && drop)
+        $("gear").innerHTML +=
+          '<path d="M400 ' +
+          (177 - 131 * p) +
+          'h50" stroke="#69868c" stroke-dasharray="4 3"/><ellipse cx="425" cy="' +
+          (177 - (b ? 72 : 33) * p) +
+          '" rx="13" ry="4" fill="#236eb5"/><ellipse cx="425" cy="' +
+          (177 - (b ? 46 : 98) * p) +
+          '" rx="13" ry="4" fill="#eca82e"/>';
+      $("toolname").textContent = t < 0 ? "Encaixe livre" : names[t];
+      const w = t === 3 ? 0 : p * (t === 2 ? 0.75 : t === 1 ? 0.8 : 1);
+      $("feed").setAttribute(
+        "d",
+        "M124 204v-" + 52 * (1 - w) + "h107v" + 52 * (1 - w) + "z",
+      );
+      $("collect").setAttribute(
+        "d",
+        "M614 204v-" + 52 * w + "h107v" + 52 * w + "z",
+      );
+      $("message").textContent =
+        note ||
+        (run
+          ? "Transferência em andamento"
+          : t < 0
+            ? "Escolha a amostra e encaixe o instrumento."
+            : "Faça sua previsão e abra a alavanca.");
+      let correct = t === 3 || (t === 0 && s === 1) ? 1 : 0;
+      $("result").textContent =
+        amounts() +
+        (end
+          ? " · Previsão " +
+            (correct === guess ? "confirmada" : "diferente do resultado")
+          : "");
+      $("lever").textContent = run
+        ? "Pausar"
+        : p && !end
+          ? "Continuar"
+          : "Abrir alavanca";
+      $("detail").hidden = !inspect;
+      $("detail").textContent =
+        t === 3
+          ? "Cada banda reúne pigmentos com afinidades semelhantes."
+          : t === 2
+            ? "O sal dissolvido permanece na fase líquida."
+            : t === 1
+              ? "Grãos de areia se depositam por ação da gravidade."
+              : "Grãos de areia são retidos. Íons dissolvidos atravessam o filtro com a água.";
+      $("particles").textContent = inspect
+        ? "Ocultar partículas"
+        : "Exibir partículas";
+    }
+    $("lever").onclick = toggle;
+    $("particles").onclick = () => {
+      inspect = !inspect;
+      render();
+    };
+    $("spot").onclick = () => {
+      if (!p && !run) {
+        drop = true;
+        render();
+      }
+    };
+    $("solvent").onclick = () => {
+      if (!p && !run) {
+        b = !b;
+        render();
+      }
+    };
+    $("restart").onclick = () =>
+      confirmAction("Reiniciar esta mistura?", () => reset(s));
+    $("hub").onclick = () =>
+      confirmAction("Voltar ao Hub?", () => {
+        reset(0);
+        note = "Fim da visita no protótipo.";
+        render();
+      });
+    $("cancel").onclick = () => $("modal").close();
+    $("confirm").onclick = () => {
+      $("modal").close();
+      pending();
+    };
+    setInterval(() => advance(0.01), 150);
+    render();
+  </script>
+</html>

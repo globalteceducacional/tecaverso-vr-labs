@@ -32,6 +32,12 @@ public static class AtomicModelsDemo
     }
     static void Release(){if(pressed){pressed.selectExited.Invoke(new SelectExitEventArgs());pressed.lastHoverExited.Invoke(new HoverExitEventArgs());pressed=null;}if(pointer)pointer.enabled=false;}
     static void Front(){view(new Vector3(0,1.9f,-3.6f),new Vector3(0,1.3f,-1.1f));}
+    static void AtomDetail()
+    {
+        Vector3 center = lab.atomPivot.position;
+        float distance = lab.electrons > 10 ? 1.65f : lab.cloud ? 1.18f : .9f;
+        view(center + new Vector3(.08f, .12f, -distance), center + Vector3.up * .025f);
+    }
     static void Exhibit(string name)
     {
         var c=lab.GetComponentsInChildren<AtomicControl>(true).First(c=>c.action=="exhibit"&&c.exhibitTitle.StartsWith(name));
@@ -63,6 +69,11 @@ public static class AtomicModelsDemo
         Add(83,()=>{Exhibit("Modelo quântico");say("MODELO QUÂNTICO · A evolução da explicação\nImagem local e texto contextual; uma única ficha aberta por vez.");});
         Add(93,()=>{Exhibit("Próton");say("ALA DIREITA · Partículas do átomo\nPróton: dois quarks up e um down; glúons no esquema da interação forte.");});
         Add(104,()=>{lab.CloseConsultation();Front();say("EXPLORAÇÃO LIVRE · Oficina, história e partículas\nA montagem permanece disponível. Voltar ao Hub fica junto à entrada.");});
+        Add(16, AtomDetail);
+        Add(19.8f, Front);
+        Add(31, AtomDetail);
+        Add(40.8f, Front);
+        Add(66, AtomDetail);
         steps.Sort((a,b)=>a.time.CompareTo(b.time));
     }
     public static void Tick(float t,Action<Vector3,Vector3> camera,Action<string> caption)

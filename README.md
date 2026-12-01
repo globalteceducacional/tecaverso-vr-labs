@@ -4,7 +4,7 @@ Laboratórios educacionais em realidade virtual para investigar conceitos por me
 
 **Biologia** reúne seis salas individuais offline. O aluno pode examinar organelas e órgãos, comparar bactérias e vírus, montar fitas complementares, construir uma cadeia alimentar e acompanhar frequências de fenótipos entre gerações. O catálogo reúne os GDDs, protótipos e registros de validação. [Laboratórios de Biologia](docs/gdd-biologia.md)
 
-Este README reúne o **Game Design Document (GDD)** e as orientações de entrada no projeto. Estão disponíveis **seis laboratórios de Física e seis de Matemática**, cada um em sua cena. Somente **Física / Lançamento oblíquo** possui implementação coletiva LAN.
+O Hub reúne **24 laboratórios**, com seis cenas em cada disciplina de Física, Química, Biologia e Matemática. Para visitar qualquer uma delas, escolha **Explorar sozinho** na entrada. Lançamento oblíquo também oferece sessões coletivas pela rede local.
 
 **Matemática:** [Espaço cartesiano](Assets/_Project/Laboratories/Mathematics/CartesianSpace/README.md) permite construir e manipular pontos, retas, superfícies e sólidos, com magnetismo opcional, escala de 0,5 m por unidade matemática e grades XY/XZ/YZ independentes. [Formas geométricas](Assets/_Project/Laboratories/Mathematics/GeometricShapes/README.md) é uma galeria de onze sólidos, com nomes e fórmulas de volume acima das peças; possui somente toggles de vértices, arestas e rotação e retorno ao Hub. O [GDD da galeria](Assets/_Project/Laboratories/Mathematics/GeometricShapes/GDD.md) substitui o antigo fluxo de edição e estudo A/B.
 
@@ -24,7 +24,7 @@ Os laboratórios compartilham identidade visual e componentes, com controles esc
 
 **Probabilidade e estatística — 04/11/2026:** [quinta sala individual de Matemática](Assets/_Project/Laboratories/Mathematics/Probability/README.md), com moeda, dado, urna, lotes e gráficos. Substitui Medidas. [Frações e proporções](Assets/_Project/Laboratories/Mathematics/Fractions/README.md) completa a sexta sala, com barras XR, comparação de frações e receita 2:3.
 
-**Química — 10/11/2026:** [Tabela periódica](Assets/_Project/Laboratories/Chemistry/PeriodicBonds/README.md) oferece 118 cubos XR e fichas locais. [Reações químicas](Assets/_Project/Laboratories/Chemistry/Reactions/README.md) oferece 12 reagentes em três degraus e 12 receitas, sonda térmica XR (HCl/NaOH e HCl/KOH), seleção física pelos suportes A/B, frascos/colheres XR, líquido com Shader Graph Unity, perdas e uma ficha opcional de resultados. Ambas são individuais e offline; headset pendente. Os demais laboratórios estão nos [GDDs de Química](docs/gdd-quimica.md); Estrutura da matéria e Soluções continuam mockups no Hub.
+**Química** reúne seis salas individuais offline. Nas três primeiras experiências desenvolvidas, o aluno monta átomos, consulta 118 elementos e combina reagentes pelos suportes A/B. As outras três permitem montar uma pilha e medir tensão, preparar soluções e medir pH, e separar misturas comparando as frações recuperadas. O catálogo descreve o objetivo de cada bancada e dá acesso aos GDDs e protótipos. [Química no Tecaverso](docs/gdd-quimica.md)
 
 **Redesign de Química — 09/11/2026:** o [GDD de Tabela periódica](docs/gdd-quimica-tabela-e-ligacoes.md) agora prevê 118 cubos 3D selecionáveis, destaque individual, fichas de propriedades e ocorrência na natureza, sem montagem de ligações. A cena já usa os 118 cubos selecionáveis e uma base local de propriedades, sem rede durante a execução. Os 118 elementos têm textos de ocorrência e aplicações. Há 90 fotografias reais com legendas/licenças e explicação para as 28 ausências, tudo local. Referências históricas a ligações descrevem a versão anterior.
 
@@ -86,7 +86,7 @@ Não haverá ranking, recompensa por velocidade ou pontuação competitiva. O su
 | HUB 1 | Quatro disciplinas com ícones Figma e navegação | Papéis de anfitrião/participante |
 | HUB 2 | Seis conteúdos de Física em uma grade de seis cards; anfitrião seleciona o conteúdo da sala | Expandir os conteúdos sincronizados |
 | Matemática | Espaço cartesiano, Formas geométricas, Geometria plana, Funções e gráficos, Probabilidade e estatística e Frações e proporções disponíveis individualmente | Novos conteúdos, roteiros e validação em headset |
-| Química | Tabela periódica 3D e Reações químicas disponíveis; dois mockups no Hub | Validar em headset e desenvolver os demais GDDs |
+| Química | Seis laboratórios individuais offline disponíveis no Hub | Validar alcance, leitura e desempenho em headset |
 | Biologia | Seis salas disponíveis pelo Hub | Exploração individual offline |
 | Ambiente | Sala padrão reutilizável e laboratório com acabamento equivalente | Consolidar recursos compartilhados fora de Física |
 | Experimento | Parâmetros, simulação, pausa/reset, vetores, trajetória, réguas e análise | Precisão temporal nos extremos, roteiro e refinamentos de leitura |
@@ -296,7 +296,7 @@ Catálogo atual: `Assets/_Project/Hub/HubCatalog.asset`. Cada disciplina apresen
 | Disciplina | Conteúdos | Disponibilidade |
 |---|---|---|
 | Física | Movimento e forças; Plano inclinado; Associação de resistores; Termologia; Ondulatória; Gravitação | Lançamento oblíquo, plano inclinado, gravitação, associação de resistores, termologia e ondulatória funcionais; apenas lançamento oblíquo em LAN |
-| Química | Hub: Tabela periódica 3D, Reações químicas e Modelos atômicos disponíveis; Soluções como mockup. GDDs para seis salas | Três salas individuais offline; validação em headset pendente |
+| Química | Modelos atômicos, Reações químicas, Soluções e pH, Tabela periódica, Eletroquímica e Separação de misturas | Seis salas individuais offline. Validação em headset pendente |
 | Biologia | Células animal e vegetal, Corpo humano e sistemas, Microrganismos e vírus, DNA, RNA e informação, Ecossistemas e relações, Evolução e seleção natural | Seis cenas individuais. Conforto e desempenho em headset aguardam homologação. |
 | Matemática | Espaço cartesiano; Funções e gráficos; Probabilidade e estatística; Formas geométricas; Geometria plana; Frações e proporções | Seis laboratórios individuais |
 
@@ -643,7 +643,7 @@ MVP implementado e validado em loopback; aceite em dispositivos reais ainda pend
 
 - Perfis locais opcionais, exportação e descoberta LAN conforme necessidade.
 - Escolher a próxima implementação entre os conteúdos já presentes na grade de seis simulações, sujeito aos resultados do piloto.
-- Consolidar os seis laboratórios de Matemática e expandir os conteúdos de Química e Biologia conforme o roteiro e a validação dos componentes compartilhados.
+- Validar os percursos de cada disciplina em headset, com atenção a alcance, legibilidade, conforto e desempenho.
 - **Aceite:** novo conteúdo reutiliza fluxo, sessão e identidade sem duplicar infraestrutura.
 
 ## 15. Decisões, riscos e dependências
